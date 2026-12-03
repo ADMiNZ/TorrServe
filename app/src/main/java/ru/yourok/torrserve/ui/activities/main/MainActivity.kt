@@ -25,7 +25,6 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.shape.ShapeAppearanceModel
-import com.google.firebase.analytics.FirebaseAnalytics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -63,7 +62,6 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var viewModel: StatusViewModel
     private val themeUtil = ThemeUtil()
-    private var firebaseAnalytics: FirebaseAnalytics? = null
 
     private val onBackPressedCallback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
@@ -84,7 +82,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        firebaseAnalytics = FirebaseAnalytics.getInstance(this)
 
         themeUtil.onCreate(this)
         setContentView(R.layout.main_activity)
@@ -98,6 +95,13 @@ class MainActivity : AppCompatActivity() {
         setupNavigator()
 
         lifecycleScope.launch(Dispatchers.IO) {
+            if (TorrService.isLocal() && !ServerFile().exists()) {
+                try {
+                    ru.yourok.torrserve.ui.fragments.main.update.server.UpdaterServer.updateFromNet(null)
+                } catch (e: java.io.IOException) {
+                    android.util.Log.w("TorrServe", "Initial server download failed", e)
+                }
+            }
             TorrService.start()
             if (TorrService.wait(10)) {
                 if (TorrService.isLocal()) {

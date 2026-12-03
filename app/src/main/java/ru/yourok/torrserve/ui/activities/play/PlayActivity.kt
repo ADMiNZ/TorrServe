@@ -10,7 +10,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.progressindicator.LinearProgressIndicator
-import com.google.firebase.analytics.FirebaseAnalytics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
@@ -51,7 +50,6 @@ class PlayActivity : AppCompatActivity() {
 
     val infoFragment = InfoFragment()
 
-    private var firebaseAnalytics: FirebaseAnalytics? = null
 
     private val onBackPressedCallback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
@@ -77,7 +75,6 @@ class PlayActivity : AppCompatActivity() {
 
         lifecycleScope.launch { showProgress() }
 
-        firebaseAnalytics = FirebaseAnalytics.getInstance(this)
 
         if (intent == null) {
             error(ErrIntentNull)

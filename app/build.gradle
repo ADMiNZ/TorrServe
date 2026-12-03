@@ -1,21 +1,19 @@
 plugins {
     id("com.android.application")
     id("com.google.devtools.ksp")
-    id("com.google.firebase.crashlytics")
-    id("com.google.gms.google-services")
     id("org.jetbrains.kotlin.android")
 }
 
 android {
     compileSdk 37
     defaultConfig {
-        applicationId "ru.yourok.torrserve"
+        applicationId "ru.vmexpert.torrserve"
         minSdkVersion 16
         //noinspection ExpiredTargetSdkVersion
         targetSdkVersion 28
         multiDexEnabled true
-        versionCode 145
-        versionName "MatriX.145.Client"
+        versionCode 152
+        versionName "MatriX.152.VME.Client"
         // setProperty("archivesBaseName", "TorrServe_" + versionName)
         // Use SupportLibrary for vectors
         vectorDrawables.useSupportLibrary = true
@@ -87,13 +85,6 @@ dependencies {
     def jsonVersion = '2.9.1' // 2.10.1 thorow java.lang.VerifyError on api17
     //noinspection GradleDependency
     implementation "com.google.code.gson:gson:${jsonVersion}"
-    // firebase
-    //noinspection GradleDependency firebase-core:19.0.2 is last api16 compatible
-    implementation 'com.google.firebase:firebase-core:19.0.2'
-    //noinspection GradleDependency firebase-analytics:19.0.2 is last api16 compatible
-    implementation 'com.google.firebase:firebase-analytics:19.0.2'
-    //noinspection GradleDependency firebase-crashlytics:18.2.5 is last api16 compatible
-    implementation 'com.google.firebase:firebase-crashlytics:18.2.5'
     // SSL
     implementation 'info.guardianproject.netcipher:netcipher:2.1.0'
     //noinspection GradleDependency conscrypt-android:2.5.3 is last api16 compatible
